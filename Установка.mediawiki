@@ -13,4 +13,4 @@
 * Запустите веб-сервер, выполнив команду <code>php -S localhost:8000</code> в командной строке
 * Откройте веб-браузер и перейдите по адресу [http://localhost:8000]
 
-[https://habrastorage.org/files/ecb/034/c14/ecb034c1430a4baeb638cc766ef28c0c.png]
+![](https://habrastorage.org/files/ecb/034/c14/ecb034c1430a4baeb638cc766ef28c0c.png)
