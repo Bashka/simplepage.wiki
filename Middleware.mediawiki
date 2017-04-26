@@ -1,0 +1,23 @@
+Плагин предоставляет механизм постобработки контента страницы.
+
+== Функции ==
+<code>middleware_add($middleware) : array</code>
+
+Регистрирует следующую в очереди функцию-обработчик контента.
+
+Пример реализации плагина [[layout]]:
+
+  middleware_add(function($content, array $next) use($sp){
+    if(isset($sp['layout']['layout'])){ // Изменение контента страницы
+      extract($sp['layout']);
+      ob_start();
+      include($sp['layout']['layout']);
+      $content = ob_get_clean();
+    }
+    
+    return middleware_next($content, $next); // Вызов следующего обработчика
+  });
+
+<code>middleware_next(string $content, array $next) : string</code>
+
+Передает управление следующему обработчику в очереди и возвращает результирующий контент страницы.
