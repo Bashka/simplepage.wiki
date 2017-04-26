@@ -6,6 +6,7 @@
   * [Acl](Acl)
   * [Autoload](Autoload)
   * [Error](Error)
+  * [Hook](Hook)
   * [I18n](I18n)
   * [Input](Input)
   * [Layout](Layout)
