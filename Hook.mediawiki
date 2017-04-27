@@ -1,0 +1,47 @@
+Плагин реализует модель событий (хуков) в системе.
+
+== Конфигурация ==
+* handlers - обработчики событий с данным именем
+
+  // Файл config.php
+  return [
+    'hook' => [
+      'handlers' => [
+        'article/create' => [ // Обработчики события article/create
+          function($hookName, array $data, array $sp = []){
+            ...
+          },
+          ...
+        ],
+      ],
+    ],
+    ...
+  ];
+
+* location - адреса каталогов, содержащих файловые обработчики событий
+
+  // Файл config.php
+  return [
+    'hook' => [
+      'location' => [
+        // Событие article/create будет обработано путем подключения файла __DIR__/_hooks/article/create.php
+        __DIR__ . '_hooks',
+      ],
+    ],
+    ...
+  ];
+
+== Функции ==
+<code>hook_add(string $name, $handler)</code>
+
+Регистрирует обработчик события с данным именем.
+
+<code>hook_trigger(string $name, [array $data])</code>
+
+Генерирует событие с данным именем и сведениями, вызывая зарегистрированные для него обработчики.
+
+  // Файл article/create.php
+  ...
+  include('../sp.php');
+  hook_trigger('article/create', ['target' => $article]);
+  ...
