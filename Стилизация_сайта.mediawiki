@@ -41,7 +41,7 @@
   return [
     ...
     'layout' => [
-      'layout' => '_layout/default.html',
+      'layout' => __DIR__ . '/_layout/default.html',
     ],
   ];
 
@@ -71,7 +71,7 @@
   return [
     ...
     'layout' => [
-      'layout' => '_layout/default.html',
+      'layout' => __DIR__ . '/_layout/default.html',
       'title' => 'Мой проект', // Этот заголовок будет применен ко всем страницам проекта
     ],
   ];
